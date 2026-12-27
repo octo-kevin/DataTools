@@ -358,6 +358,6 @@ def test_c13_page_sizes_follow_actual_returned_rows(console):
     page.get_by_text("row-0").wait_for()
     for action, expected in [("下一页", 1), ("下一页", 2), ("上一页", 1), ("上一页", 0)]:
         page.get_by_role("button", name=action).click()
-        page.locator("tbody").wait_for()
-        page.wait_for_function("document.querySelector('main').inert === false")
+        page.get_by_text(f"row-{expected}", exact=True).wait_for()
+        page.locator("main:not([inert])").wait_for()
         assert offsets[-1] == expected
