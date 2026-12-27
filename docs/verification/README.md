@@ -23,7 +23,7 @@ uv sync --locked --python 3.12 --group browser
 .venv/bin/python -m pytest -q tests/test_acceptance.py tests/test_operations.py tests/test_console.py
 ```
 
-2026-12-27 本机合并运行 PostgreSQL 18.6、SQLite 和 Chromium，**165 项通过，零跳过**。Ruff 检查与格式通过。24 组隔离缺陷均被目标测试检出。缺少 Chromium 时浏览器场景会跳过，未配置测试库时持久化套件只参数化 SQLite。检查跳过清单和环境，不能只看退出码。 [输入验证](inputs.md)、[控制台验证](console.md)和[基准报告](benchmark.md)单列证据。
+2026-12-27（北京时间）本机合并运行 PostgreSQL 18.6、SQLite 和 Chromium，核心验收 165 项，加上四项 CI 检查后 **169 项通过，零跳过**。Ruff 检查与格式通过。24 组隔离缺陷均被目标测试检出。缺少 Chromium 时浏览器场景会跳过，未配置测试库时持久化套件只参数化 SQLite。检查跳过清单和环境，不能只看退出码。 [输入验证](inputs.md)、[控制台验证](console.md)和[基准报告](benchmark.md)单列证据。
 
 ## 红灯、绿灯和检出证据
 
@@ -65,3 +65,18 @@ uv sync --locked --python 3.12 --group browser
 ## 待真实联调
 
 需核对 A 和 B 真实字段、时区与触发点、公司 IOC 模型和业务告警规则、账户与下游回执、数据保留及容量预算。当前诊断包含事件、审计、看板和 Prometheus 文本，未部署 Grafana、集中日志或生产告警。跨机器文件系统故障、断电、数据库主备切换及备份恢复演练均未验证。
+
+
+## GitHub Actions
+
+[DataTools TDD](../../.github/workflows/tdd.yml) 在推送、拉取请求和手动触发时运行。只读代码权限，不接收任何业务凭据。使用临时 PostgreSQL 18.6、Python 3.12 锁定环境及 Chromium。静态校验工具为 actionlint 1.7.12，修正动态端口索引后通过。
+
+1. 开发中先运行新反例，记录红灯原因，补实现再对同一断言复跑。工作流针对提交的正确版本做回归。性能基准保留为独立指令，避免用共享运行器的波动判断吞吐。
+2. `pytest` 生成 JUnit XML，[报告检查](../../scripts/check_ci.py)拒绝跳过、错误、缺浏览器或缺 PostgreSQL 的结果。新增四个测试覆盖报告缺项和正常通过。
+3. 回归成功后运行 [24 个隔离错误](../../scripts/verify_faults.py)，任一错误未被目标断言检出都会使工作流失败。注入仅发生在临时目录，不提交故意损坏的代码。
+
+```bash
+.venv/bin/python -m pytest -q --junitxml=test-results/pytest.xml
+.venv/bin/python -m scripts.check_ci test-results/pytest.xml
+.venv/bin/python -m scripts.verify_faults
+```

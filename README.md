@@ -25,4 +25,4 @@ export DATATOOLS_ADMIN_TOKEN
 - [操作手册](docs/operations.md)介绍来源登记、按日运行、人工回填、查询及恢复。
 - [设计索引](docs/README.md)与[维护者示例](docs/topic-example.md)说明框架边界。
 - [需求、任务与红绿灯](docs/plan/README.md)关联 13 个需求和 24 组开发任务。
-- [合成验收](docs/verification/README.md)给出复跑命令、故障反例、负载报告和真实联调缺口。
+- [合成验收](docs/verification/README.md)给出复跑命令、故障反例、负载报告和真实联调缺口。[GitHub Actions](.github/workflows/tdd.yml) 检查全套回归和 24 组隔离缺陷回放。
