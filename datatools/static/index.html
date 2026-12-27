@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>DataTools · 运营控制台</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <div class="brand">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#2852cc"/>
+          <path fill="#a8d3ff" d="M6 8h13l7 4H13Z"/>
+          <path fill="white" d="M6 14h13l7 4H13Zm0 6h13l7 4H13Z"/>
+        </svg>
+        DataTools
+      </div>
+      <nav hidden aria-label="工作区">
+        <button id="topics">专题看板</button>
+        <button id="sources">数据来源</button>
+      </nav>
+      <div id="session" hidden>
+        <span id="role"></span>
+        <button id="logout">退出</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="login" class="panel">
+      <h1>运营控制台</h1>
+      <p>查看专题进度、处理人工交接和管理数据来源。</p>
+      <form autocomplete="off">
+        <label for="token">访问令牌</label>
+        <input id="token" type="password" required autocomplete="off" placeholder="输入本地服务的令牌">
+        <button class="primary">进入控制台</button>
+      </form>
+      <small>令牌仅在当前页面有效，刷新浏览器后需重新输入。</small>
+      <noscript>请启用 JavaScript 后使用控制台。</noscript>
+    </section>
+    <section id="toolbar" hidden>
+      <h1 id="title"></h1>
+      <label>业务日 <input id="day" type="date" required></label>
+      <button id="refresh">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M14 2v5H9m5 0a6 6 0 1 0-.5 3" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        </svg>
+        刷新
+      </button>
+    </section>
+    <div id="message" role="status"></div>
+    <div id="content"></div>
+  </main>
+</body>
+</html>
